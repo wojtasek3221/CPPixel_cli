@@ -1,0 +1,81 @@
+# size|command|params...   (compared byte-for-byte between pypixelcolor and the C++ port)
+64x64|clear
+64x64|set_brightness|50
+64x64|set_brightness|0
+64x64|set_brightness|100
+64x64|set_orientation|2
+64x64|set_power|true
+64x64|set_power|off
+64x64|show_slot|3
+64x64|delete|7
+64x64|set_fun_mode|1
+64x64|set_fun_mode|false
+64x64|set_pixel|10|20|ff8000
+64x64|set_pixel|0|0|00FF7f
+64x64|set_timer|start
+64x64|set_timer|pause
+64x64|set_timer|2
+64x64|set_scores|12|34
+64x64|set_time|13|45|59
+64x64|set_clock_mode|3|05/12/25|true|false
+64x64|set_clock_mode|0|31/01/24|false|true
+64x64|set_rhythm_mode|2|1|2|3|4|5|6|7|8|9|10|11
+64x64|set_rhythm_mode|4|15|0|0|0|0|0|0|0|0|0|1
+64x64|set_rhythm_mode_2|1|5
+64x64|set_schedule|7|30|true|mon,sat|2
+64x64|set_schedule|23|59|false
+64x64|set_schedule|8|0|true|fri
+32x32|send_text|Hello World
+32x32|send_text|Hello|color=ff0000|bg_color=0000ff|animation=scroll_left|speed=50|rainbow_mode=3|save_slot=4
+32x32|send_text|Hello|animation=scroll_right
+32x32|send_text|Hello|animation=scroll_up
+32x32|send_text|Bonjour 世界 こんにちは
+32x32|send_text|[#ff0000]Red[/] and [00ff00]green[/] end
+32x32|send_text|[#ff0000]Re[#0000ff]d-b[/]lue[/]|animation=scroll_right
+32x32|send_text|Café déjà vu ñ ü ß Ж Ω
+64x16|send_text|Hello World|color=00ff00
+64x16|send_text|你好,世界!|animation=blink
+96x16|send_text|Wide screen text|font=UNIFONT|speed=10
+64x64|send_text|Big|animation=fade
+128x32|send_text|Hello there|animation=snowflake
+64x20|send_text|Hello 20|char_height=16
+32x32|send_text|Offset test|font=offset=1;2
+32x32|send_text|Thresh|font=pixel_threshold=200
+32x32|send_text|Hello|char_height=24
+# variable-width font mode (HarfBuzz/Raqm shaping paths)
+32x32|send_text|Hello World, variable width!|font=var_width=true
+32x32|send_text|Café déjà vu|font=var_width=true
+32x32|send_text|Café crème|font=var_width=true
+64x16|send_text|Mixed 日本語 text 한국어 ok|font=var_width=true
+64x16|send_text|abc|font=var_width=true|animation=scroll_right
+64x16|send_text|नमस्ते दुनिया|font=var_width=true
+64x16|send_text|สวัสดีครับ|font=var_width=true
+64x16|send_text|مرحبا بالعالم|font=var_width=true
+64x16|send_text|שלום עולם|font=var_width=true
+32x32|send_text|[#ff0000]tags[/] stripped|font=var_width=true
+32x32|send_text|A long string that exceeds the panel width quite a lot to test chunking!|font=var_width=true|char_height=32
+128x32|send_text|Tab	and  double  space|font=var_width=true
+32x32|send_text|fi ffl ligatures|font=var_width=true
+32x32|send_text|x|font=var_width=true|bg_color=102030|color=abcdef
+# validation errors (both implementations must reject)
+64x64|set_brightness|101
+64x64|set_brightness|-1
+64x64|set_orientation|4
+64x64|delete|256
+64x64|set_pixel|64|0|ff0000
+64x64|set_pixel|0|0|zz0000
+64x64|set_timer|bogus
+64x64|set_scores|100|0
+64x64|set_time|24|0|0
+64x64|set_rhythm_mode|5
+64x64|set_rhythm_mode|0|16
+64x64|set_rhythm_mode_2|2|0
+64x64|set_schedule|24|0|true
+64x64|set_schedule|1|61|true
+64x64|set_schedule|1|1|true|funday
+32x32|send_text|x|animation=bogus
+32x32|send_text|x|color=12345
+32x32|send_text|x|speed=101
+32x32|send_text|x|rainbow_mode=10
+64x64|send_text|x|animation=scroll_up
+32x32|send_text|x|font=/nonexistent/font.ttf
